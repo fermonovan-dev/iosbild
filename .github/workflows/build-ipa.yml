@@ -12,12 +12,14 @@ jobs:
 
       - name: Build with SwiftPM
         run: |
-          xcodebuild -scheme TelegramSender -destination 'generic/platform=iOS' -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
+          swift build -c release --triple arm64-apple-ios12.0 -Xswiftc -sdk -Xswiftc "$SDK_PATH"
 
       - name: Package IPA
         run: |
-          mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/TelegramSender.app Payload/
+          mkdir -p Payload/TelegramSender.app
+          cp .build/arm64-apple-ios12.0/release/TelegramSender Payload/TelegramSender.app/
+          cp Info.plist Payload/TelegramSender.app/
           zip -r TelegramSender.ipa Payload
 
       - uses: actions/upload-artifact@v4

@@ -10,18 +10,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build with SwiftPM
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build with xcodebuild
         run: |
-          SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
-          swift build -c release \
-            -Xswiftc -sdk -Xswiftc "$SDK_PATH" \
-            -Xswiftc -target -Xswiftc arm64-apple-ios12.0
+          xcodebuild -project TelegramSender.xcodeproj \
+            -scheme TelegramSender \
+            -destination 'generic/platform=iOS' \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
 
       - name: Package IPA
         run: |
-          mkdir -p Payload/TelegramSender.app
-          cp .build/release/TelegramSender Payload/TelegramSender.app/
-          cp Info.plist Payload/TelegramSender.app/
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/TelegramSender.app Payload/
           zip -r TelegramSender.ipa Payload
 
       - uses: actions/upload-artifact@v4

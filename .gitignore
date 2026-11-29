@@ -1,0 +1,6 @@
+builder.exe
+xcodegen/
+xcodegen.zip
+project.yml
+.build/
+dist/

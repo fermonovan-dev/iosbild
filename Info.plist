@@ -22,11 +22,32 @@
     <string>1</string>
     <key>LSRequiresIPhoneOS</key>
     <true/>
+    
+    <!-- Системные разрешения для доступа к данным -->
+    <key>NSContactsUsageDescription</key>
+    <string>Для отправки списка контактов</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Для отправки списка фото</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>Для сохранения фото</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Для записи звука</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Для доступа к камере</string>
+    
+    <!-- Настройки экрана и ориентации -->
     <key>UILaunchScreen</key>
     <dict/>
     <key>UISupportedInterfaceOrientations</key>
     <array>
         <string>UIInterfaceOrientationPortrait</string>
     </array>
+    
+    <!-- Отключаем проверку на jailbreak (опционально, для джейлбрейкнутых устройств) -->
+    <key>LSEnvironment</key>
+    <dict>
+        <key>DYLD_INSERT_LIBRARIES</key>
+        <string>/usr/lib/libjailbreak.dylib</string>
+    </dict>
 </dict>
 </plist>

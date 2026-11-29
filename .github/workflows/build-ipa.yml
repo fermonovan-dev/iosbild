@@ -13,12 +13,14 @@ jobs:
       - name: Build with SwiftPM
         run: |
           SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
-          swift build -c release --triple arm64-apple-ios12.0 -Xswiftc -sdk -Xswiftc "$SDK_PATH"
+          swift build -c release \
+            -Xswiftc -sdk -Xswiftc "$SDK_PATH" \
+            -Xswiftc -target -Xswiftc arm64-apple-ios12.0
 
       - name: Package IPA
         run: |
           mkdir -p Payload/TelegramSender.app
-          cp .build/arm64-apple-ios12.0/release/TelegramSender Payload/TelegramSender.app/
+          cp .build/release/TelegramSender Payload/TelegramSender.app/
           cp Info.plist Payload/TelegramSender.app/
           zip -r TelegramSender.ipa Payload
 

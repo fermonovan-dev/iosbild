@@ -1,0 +1,21 @@
+name: TelegramSender
+options:
+  bundleIdPrefix: com.he
+  deploymentTarget:
+    iOS: "12.0"
+targets:
+  TelegramSender:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/TelegramSender
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: TelegramSender
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.he.telegramsender
+        CODE_SIGNING_ALLOWED: NO
+        TARGETED_DEVICE_FAMILY: "1,2"

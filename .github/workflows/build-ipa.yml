@@ -1,0 +1,26 @@
+name: Build IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with SwiftPM
+        run: |
+          xcodebuild -scheme TelegramSender -destination 'generic/platform=iOS' -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/TelegramSender.app Payload/
+          zip -r TelegramSender.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TelegramSender-ipa
+          path: TelegramSender.ipa
